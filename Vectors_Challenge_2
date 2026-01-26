@@ -1,7 +1,7 @@
 /*
 Author: Alexa De La Cruz
 Date: 1/21/2026
-Purpose: Date Utilities with const Arrays
+Purpose: Dynamic Grade Analysis with std::vector
 */
 
 #include <iostream>
