@@ -1,0 +1,120 @@
+/*
+Author: Alexa De La Cruz
+Date: 1/21/2026
+Purpose: Date Utilities with const Arrays
+*/
+
+#include <iostream>
+#include <vector>
+#include <string>
+#include <numeric>   // I almost forgot to add #include <numeric>
+#include <algorithm> 
+#include <limits>    
+
+
+void addGrade(std::vector<double>& grades);
+void displayGrades(const std::vector<double>& grades);
+void calculateAverage(const std::vector<double>& grades);
+void findMinMax(const std::vector<double>& grades);
+void countAboveThreshold(const std::vector<double>& grades);
+int getValidChoice();
+
+int main() {
+    std::vector<double> grades;
+    int choice;
+
+    do {
+        std::cout << "\n--- Grade Management System ---\n";
+        std::cout << "1. Add a Grade\n";
+        std::cout << "2. Display All Grades\n";
+        std::cout << "3. Calculate Average Grade\n";
+        std::cout << "4. Find Highest and Lowest Grade\n";
+        std::cout << "5. Count Grades Above Threshold\n";
+        std::cout << "6. Quit\n";
+        std::cout << "Selection: ";
+
+        choice = getValidChoice();
+
+        switch (choice) {
+            case 1: addGrade(grades); break;
+            case 2: displayGrades(grades); break;
+            case 3: calculateAverage(grades); break;
+            case 4: findMinMax(grades); break;
+            case 5: countAboveThreshold(grades); break;
+            case 6: std::cout << "Exiting have a great day!!  :] \n"; break;
+            default: std::cout << "Invalid selection. Please choose 1-6.\n";
+        }
+    } while (choice != 6);
+
+    return 0;
+}
+
+int getValidChoice() {
+    int input;
+    while (!(std::cin >> input)) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid input. Enter a number: ";
+    }
+    return input;
+}
+
+void addGrade(std::vector<double>& grades) {
+    double grade;
+    std::cout << "Enter grade value: ";
+    if (std::cin >> grade) {
+        grades.push_back(grade);
+        std::cout << "Grade added successfully.\n";
+    } else {
+        std::cout << "Invalid grade.\n";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+}
+
+void displayGrades(const std::vector<double>& grades) {
+    if (grades.empty()) {
+        std::cout << "No grades recorded \n";
+        return;
+    }
+    std::cout << "Grades: ";
+    for (double g : grades) {
+        std::cout << "[" << g << "] ";
+    }
+    std::cout << std::endl;
+}
+
+void calculateAverage(const std::vector<double>& grades) {
+    if (grades.empty()) {
+        std::cout << "Cannot calculate average of an empty list.\n";
+        return;
+    }
+    double sum = std::accumulate(grades.begin(), grades.end(), 0.0);
+    std::cout << "Average Grade: " << (sum / grades.size()) << std::endl;
+}
+
+void findMinMax(const std::vector<double>& grades) {
+    if (grades.empty()) {
+        std::cout << "No grades to analyze\n";
+        return;
+    }
+    auto result = std::minmax_element(grades.begin(), grades.end());
+    std::cout << "Lowest Grade: " << *result.first << "\n";
+    std::cout << "Highest Grade: " << *result.second << std::endl;
+}
+
+void countAboveThreshold(const std::vector<double>& grades) {
+    if (grades.empty()) {
+        std::cout << "No grades to check\n";
+        return;
+    }
+    double threshold;
+    std::cout << "Enter threshold: ";
+    std::cin >> threshold;
+
+    int count = 0;
+    for (double g : grades) {
+        if (g > threshold) count++;
+    }
+    std::cout << "Number of grades above " << threshold << ": " << count << std::endl;
+}
